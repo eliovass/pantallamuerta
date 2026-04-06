@@ -1,0 +1,130 @@
+import { Users, UtensilsCrossed, Pill, BookOpen, TrendingUp, Heart, Clock, AlertTriangle } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import heroImage from "@/assets/hero-elderly.jpg";
+
+const stats = [
+  { label: "Residentes", value: "48", icon: Users, color: "gradient-hero" },
+  { label: "Comidas Hoy", value: "144", icon: UtensilsCrossed, color: "gradient-meal" },
+  { label: "Medicaciones", value: "86", icon: Pill, color: "gradient-medication" },
+  { label: "Recetas", value: "32", icon: BookOpen, color: "gradient-recipe" },
+];
+
+const recentActivity = [
+  { text: "María García - Medicación administrada", time: "Hace 5 min", type: "medication" },
+  { text: "Almuerzo servido - Sala A", time: "Hace 30 min", type: "meal" },
+  { text: "Nuevo residente registrado: Pedro López", time: "Hace 1 hora", type: "resident" },
+  { text: "Receta actualizada: Sopa de verduras", time: "Hace 2 horas", type: "recipe" },
+  { text: "Juan Martínez - Control de presión", time: "Hace 3 horas", type: "medication" },
+];
+
+const alerts = [
+  { text: "3 medicaciones pendientes para las 14:00", level: "warning" as const },
+  { text: "Revisión médica de Ana Ruiz mañana", level: "info" as const },
+  { text: "Stock bajo: Paracetamol", level: "warning" as const },
+];
+
+const Index = () => {
+  return (
+    <div className="space-y-6 animate-fade-in">
+      {/* Hero Banner */}
+      <div className="relative rounded-xl overflow-hidden h-48">
+        <img src={heroImage} alt="Hogar Sereno" width={1920} height={800} className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/40 flex items-center px-8">
+          <div>
+            <h1 className="text-3xl font-heading text-primary-foreground mb-2">Hogar Sereno</h1>
+            <p className="text-primary-foreground/90 text-lg font-body">Cuidando con amor y dedicación a nuestros residentes</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {stats.map((stat) => (
+          <Card key={stat.label} className="border-none shadow-md hover:shadow-lg transition-shadow">
+            <CardContent className="p-5 flex items-center gap-4">
+              <div className={`h-12 w-12 rounded-lg ${stat.color} flex items-center justify-center shrink-0`}>
+                <stat.icon className="h-6 w-6 text-primary-foreground" />
+              </div>
+              <div>
+                <p className="text-2xl font-bold font-heading text-foreground">{stat.value}</p>
+                <p className="text-sm text-muted-foreground">{stat.label}</p>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Recent Activity */}
+        <Card className="lg:col-span-2 border-none shadow-md">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 font-heading">
+              <Clock className="h-5 w-5 text-primary" />
+              Actividad Reciente
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {recentActivity.map((item, i) => (
+              <div key={i} className="flex items-center justify-between p-3 rounded-lg bg-muted/50 hover:bg-muted transition-colors">
+                <div className="flex items-center gap-3">
+                  <div className={`h-2 w-2 rounded-full ${
+                    item.type === "medication" ? "bg-medication" :
+                    item.type === "meal" ? "bg-meal" :
+                    item.type === "recipe" ? "bg-recipe" : "bg-primary"
+                  }`} />
+                  <span className="text-sm text-foreground">{item.text}</span>
+                </div>
+                <span className="text-xs text-muted-foreground whitespace-nowrap ml-4">{item.time}</span>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        {/* Alerts */}
+        <Card className="border-none shadow-md">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 font-heading">
+              <AlertTriangle className="h-5 w-5 text-warning" />
+              Alertas
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {alerts.map((alert, i) => (
+              <div key={i} className="p-3 rounded-lg border bg-card">
+                <div className="flex items-start gap-2">
+                  <Badge variant={alert.level === "warning" ? "destructive" : "secondary"} className="text-xs shrink-0 mt-0.5">
+                    {alert.level === "warning" ? "⚠️" : "ℹ️"}
+                  </Badge>
+                  <span className="text-sm text-foreground">{alert.text}</span>
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Quick Stats Bar */}
+      <Card className="border-none shadow-md gradient-hero">
+        <CardContent className="p-5 flex flex-wrap items-center justify-around gap-4">
+          {[
+            { icon: Heart, label: "Satisfacción", value: "98%" },
+            { icon: TrendingUp, label: "Ocupación", value: "96%" },
+            { icon: Users, label: "Personal Activo", value: "24" },
+            { icon: Clock, label: "Próxima Comida", value: "14:00" },
+          ].map((item) => (
+            <div key={item.label} className="flex items-center gap-3 text-primary-foreground">
+              <item.icon className="h-5 w-5" />
+              <div>
+                <p className="text-lg font-bold">{item.value}</p>
+                <p className="text-xs opacity-80">{item.label}</p>
+              </div>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
+export default Index;
